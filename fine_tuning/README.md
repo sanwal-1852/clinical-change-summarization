@@ -42,3 +42,10 @@ part of this repository.
 Settings of the thesis: learning rate 1e-4 for the first round (first 20 examples) and 5e-5 afterwards, one epoch,
 batch size 1, weight decay 0.01, at most 24,576 tokens for an example, at most 8,192 new tokens and 60 entries for a
 list, quotes of at most 200 characters, greedy decoding.
+
+## Summary stage
+
+`summary_stage.py` builds the input of the summary writer from a checked change list and runs the steps after
+the writer: the delete and cut steps of the augmented summary, then the coverage step (a fixed sentence for every
+listed change that the summary does not name) or the add step (the change sentences of the rule-based system).
+The folders `augmented_summary/` and `rule_based/` must be on the Python path.

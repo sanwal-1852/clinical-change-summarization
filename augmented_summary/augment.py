@@ -27,8 +27,11 @@ def prepare_patient(pid, visits, raw_assertions, umls_index_path, related):
     R.add_patient(pid, notes, raw_assertions, transitions, per_visit)
 
 
-def augment(pid, unit, sentences):
-    """The kept sentences, the rewritten sentences and the added sentences of one summary."""
+def delete_and_cut(pid, unit, sentences):
+    """The delete and cut steps: the kept sentences, why each sentence was removed or cut, and the cut sentences.
+
+    A sentence that a rule removes stays removed even when a detector could cut it.
+    """
     detail = C.check_detail(pid, unit, sentences)
     reasons = {number: list(codes) for number, codes in detail["removed"].items()}
     settings = K.cut_config()
@@ -43,6 +46,12 @@ def augment(pid, unit, sentences):
                 rewritten[number] = C.split_sentences(result["text"])
     kept = [part for number, sentence in enumerate(sentences, 1)
             if number not in reasons or number in rewritten for part in rewritten.get(number, [sentence])]
+    return kept, reasons, rewritten, detail
+
+
+def augment(pid, unit, sentences):
+    """The kept sentences, the rewritten sentences and the added sentences of one summary."""
+    kept, reasons, rewritten, detail = delete_and_cut(pid, unit, sentences)
     added, kinds, added_detail = A.added_full(pid, unit, kept)
     rewritten_list = [part for number in sorted(rewritten) for part in rewritten[number]]
     return {"removed": sorted(reasons), "added": rewritten_list + added,
