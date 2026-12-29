@@ -10,7 +10,7 @@ and does not invent more. It follows four paths:
    16 changes between two visits.
 2. **The rule-based system with a language model**: the model writes the summary, and the system adds the changes
    that the two discharge lists show (the augmented summary).
-3. **Prompt optimization**, with a test of how far an automatic score moves when a prompt is only reworded.
+3. **Prompt optimization**: the model revises its own prompt from evidence, compared with ProTeGi and GEPA.
 4. **Fine-tuning a small model** (Qwen3.5-9B with low-rank adapters) to write the list of changes between two
    discharge notes.
 
