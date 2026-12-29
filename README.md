@@ -20,7 +20,7 @@ and does not invent more. It follows four paths:
 |---|---|---|
 | `prompts/` | every prompt and brief of the experiments, word for word | available |
 | `fine_tuning/` | change lists, training targets, training, decoding and scoring of the fourth path | available |
-| `rule_based/` | the rule-based system and the comparison of two visits | in preparation |
+| `rule_based/` | the rule-based system and the comparison of two visits | available |
 | `augmented_summary/` | the delete and add steps of the augmented summary | in preparation |
 | `prompt_optimization/` | the optimization loops and the rewording margin | in preparation |
 

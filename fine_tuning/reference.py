@@ -7,7 +7,6 @@ from pathlib import Path
 from change_list import note_to_text
 
 
-
 def read_note(path):
     """The two visits of a note.json file: {"V1": sections, "V2": sections}."""
     records = json.loads(Path(path).read_text())
