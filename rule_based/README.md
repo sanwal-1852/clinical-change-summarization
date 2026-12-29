@@ -18,6 +18,12 @@ and writes no text; every assertion keeps the sentence it comes from.
 | `correction_memory.py`, `transition_memory.py`, `preference_model.py` | learning from the corrections of a reviewer |
 | `kg_builder.py`, `kg_query.py` | the patient knowledge graph and its template questions |
 | `constraint_builder.py`, `summary.py` | assertions as a block for a prompt, and a short text of the changes |
+| `extended_comparison.py` | the extended configuration of the comparison of two visits (Section 4.2) |
+| `identity.py` | identity across names: canonical names, shared UMLS concepts, trade names, acronyms |
+| `value_direction.py` | the direction of a value from the flag that the note prints after it |
+| `medication_lists.py` | started, stopped and changed doses from the two discharge medication lists |
+| `stated_stability.py` | a persisted concept that the second note calls unchanged becomes stable |
+| `build_umls_index.py` | the small UMLS index that identity across names reads |
 
 ## Use
 
@@ -33,6 +39,18 @@ changes = diff_visits(snapshot(assertions_1, "V1", "2150-01-01"), snapshot(asser
 ```
 
 A note text is the sections of the note, each written as `NAME:` and its body, separated by a blank line.
+
+The extended configuration works on the stored assertions of both visits:
+
+```python
+from extended_comparison import compare_two_visits
+from identity import UmlsIndex
+
+changes, rows = compare_two_visits(
+    {"V1": {"assertions": rows_1, "visit_date": "2150-01-01", "sections": sections_1},
+     "V2": {"assertions": rows_2, "visit_date": "2150-06-01", "sections": sections_2}},
+    patient_id="patient", index=UmlsIndex("umls_index.json"))
+```
 
 ## Resources that are not in this repository
 
