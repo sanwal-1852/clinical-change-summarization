@@ -1,7 +1,7 @@
 # Clinical change summarization
 
-Code and prompts of the PhD thesis *Abstractive Summarization of Patient Health Records Using Transformer-Based
-Approaches* (Muhammad Sanwal, Akdeniz University, Department of Computer Engineering, 2026).
+Code and prompts of the PhD thesis *Evaluation of Methodologies for Summarizing Changes Between Hospital Visits in
+Clinical Text* (Muhammad Sanwal, Akdeniz University, Department of Computer Engineering, 2026).
 
 The thesis asks how a small language model can write a summary of one or two hospital visits that leaves out less
 and does not invent more. It follows four paths:
