@@ -22,7 +22,7 @@ and does not invent more. It follows four paths:
 | `fine_tuning/` | change lists, training targets, training, decoding and scoring of the fourth path | available |
 | `rule_based/` | the rule-based system and the comparison of two visits | available |
 | `augmented_summary/` | the delete, cut and add steps of the augmented summary | available |
-| `prompt_optimization/` | the optimization loops and the rewording margin | in preparation |
+| `prompt_optimization/` | the prompt optimization loop, ProTeGi and GEPA, and the two scores | available |
 
 ## Data
 
