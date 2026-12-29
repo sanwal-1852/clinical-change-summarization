@@ -1,0 +1,7 @@
+[appended to the user message of prompt T2, after an empty line]
+After the summary, write five more lines, each a list separated by semicolons. Use only what the two notes state, and write 'none' for an empty list. These lines do not count toward the word limit.
+'New at the second admission:' every discharge diagnosis of the second admission that the first admission does not have.
+'Present at both admissions:' every discharge diagnosis that both admissions have.
+'On the discharge medication list of the second admission and not of the first:' every such drug.
+'On the discharge medication list of the first admission and not of the second:' every such drug.
+'Dose changed:' every drug on both discharge medication lists whose strength, number of units or frequency differs, with both doses as the notes write them.

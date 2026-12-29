@@ -1,0 +1,2 @@
+[appended to the user message of prompt T1, after an empty line]
+After the summary, write two more lines. Line 1 starts with 'Discharge diagnoses:' and lists every discharge diagnosis that the note lists, separated by semicolons. Line 2 starts with 'Procedures:' and lists every procedure of this admission, separated by semicolons. Use only what the note states. Write 'none' when there is nothing to list. These two lines do not count toward the word limit.

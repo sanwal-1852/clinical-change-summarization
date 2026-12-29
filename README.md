@@ -1,2 +1,36 @@
-# clinical-change-summarization
-Summaries of hospital discharge notes over one and two visits: rule-based change extraction, augmented summaries, prompt optimization and fine-tuning
+# Clinical change summarization
+
+Code and prompts of the PhD thesis *Abstractive Summarization of Patient Health Records Using Transformer-Based
+Approaches* (Muhammad Sanwal, Akdeniz University, Department of Computer Engineering, 2026).
+
+The thesis asks how a small language model can write a summary of one or two hospital visits that leaves out less
+and does not invent more. It follows four paths:
+
+1. **A rule-based system** that turns a discharge note into clinical statements and labels each concept with one of
+   16 changes between two visits.
+2. **The rule-based system with a language model**: the model writes the summary, and the system adds the changes
+   that the two discharge lists show (the augmented summary).
+3. **Prompt optimization**, with a test of how far an automatic score moves when a prompt is only reworded.
+4. **Fine-tuning a small model** (Qwen3.5-9B with low-rank adapters) to write the list of changes between two
+   discharge notes.
+
+## Contents
+
+| Folder | What it holds | Status |
+|---|---|---|
+| `prompts/` | every prompt and brief of the experiments, word for word | available |
+| `fine_tuning/` | change lists, training targets, training, decoding and scoring of the fourth path | in preparation |
+| `rule_based/` | the rule-based system and the comparison of two visits | in preparation |
+| `augmented_summary/` | the delete and add steps of the augmented summary | in preparation |
+| `prompt_optimization/` | the optimization loops and the rewording margin | in preparation |
+
+## Data
+
+The experiments use MIMIC-III discharge notes, which are available from PhysioNet to credentialed users under a data
+use agreement. This repository contains no patient data: no note text, no checklist, no model output and no verdict
+that is derived from the notes. To run the code, obtain MIMIC-III from PhysioNet and build the patient files as the
+README of each folder describes.
+
+## License
+
+MIT, see `LICENSE`.

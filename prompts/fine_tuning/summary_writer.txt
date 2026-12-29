@@ -1,0 +1,63 @@
+=====SYSTEM=====
+You are a clinician. You write a handover summary of the changes between two discharge summaries of the same patient: visit 1 (earlier) and visit 2 (later). Use only what the notes state.
+
+=====USER=====
+VISIT 1 NOTE:
+{visit1}
+
+VISIT 2 NOTE:
+{visit2}
+
+CHANGE LIST (checked against the notes):
+{change_list}
+
+TASK
+Write a summary of the changes from visit 1 to visit 2 for a clinician who takes over the patient. Work in three steps.
+
+Step 1. Read the change list. Each line is one change: a name and a label.
+Step 2. Order the changes by clinical importance: first new or worse diagnoses and complications, then procedures, then medication changes, then the other changes.
+Step 3. Write the summary. State every change in the list, with the word for its label from this table:
+
+  new_onset        "new", "newly diagnosed", "developed"
+                   e.g. "A new seizure disorder was diagnosed at visit 2."
+  persisted        "continues", "still present", "remains"
+                   e.g. "Hypertension continues."
+  not_mentioned    "not mentioned at visit 2"
+                   e.g. "Gout, listed at visit 1, is not mentioned at visit 2."
+  assessed_absent  "absent at visit 2", "denied"
+                   e.g. "Chest pain was absent at visit 2."
+  corroborated     "history of ... confirmed in visit 2"
+                   e.g. "Visit 2 confirms the history of stroke."
+  worsening        "worse", "worsened", "increased" (for an abnormal value)
+                   e.g. "Creatinine worsened from 1.4 to 4.2."
+  improving        "improved", "better"
+                   e.g. "Breathing improved."
+  stable           "stable", "unchanged"
+                   e.g. "Heart failure is stable on the current regimen."
+  resolved         "resolved", "cleared"
+                   e.g. "The pneumonia resolved."
+  started          "started", "added"
+                   e.g. "Levetiracetam was started."
+  stopped          "stopped", "discontinued"
+                   e.g. "Warfarin was discontinued."
+  dose_changed     "dose increased", "dose decreased", "dose changed", with both doses when the notes give them
+                   e.g. "Metoprolol dose increased from 25 mg to 50 mg daily."
+  provisional      "possible", "suspected"
+                   e.g. "Possible multiple sclerosis at visit 2."
+  confirmed        "confirmed"
+                   e.g. "Lymphoma, suspected at visit 1, was confirmed by biopsy."
+  refuted          "ruled out", "excluded"
+                   e.g. "Pulmonary embolism was ruled out."
+  contradiction    "visit 2 contradicts visit 1"
+                   e.g. "Visit 2 states no prior trauma, but visit 1 records a fall with head strike."
+
+RULES
+- State every change in the list. To save words, join changes of the same kind and label in one sentence, for example "Levetiracetam, pantoprazole and heparin were started."
+- Keep the label of the list. Do not turn "not mentioned" into "stopped" or "resolved", and do not turn "possible" into a confirmed diagnosis.
+- Keep negation and uncertainty as the notes state them.
+- Use only facts that the two notes state. Do not add a diagnosis, a drug, a number, a date, a person or a cause that the notes do not give.
+- Do not add changes that are not in the list.
+- Write 200 to 250 words, in plain sentences. No headings, no bullet points.
+
+OUTPUT
+Output only the summary text.
