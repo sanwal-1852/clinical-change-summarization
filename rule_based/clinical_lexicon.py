@@ -455,6 +455,7 @@ RELATION_VOCAB = sorted({
 QUALIFIER_KEYS = [
     "duration", "onset", "time_ago", "severity", "frequency",
     "laterality", "site", "route", "value", "unit", "dose",
+    "abnormal",
 ]
 
 LINK_RELATION_VOCAB = sorted({

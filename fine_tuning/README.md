@@ -49,3 +49,8 @@ list, quotes of at most 200 characters, greedy decoding.
 the writer: the delete and cut steps of the augmented summary, then the coverage step (a fixed sentence for every
 listed change that the summary does not name) or the add step (the change sentences of the rule-based system).
 The folders `augmented_summary/` and `rule_based/` must be on the Python path.
+
+## Engine draft
+
+`engine_draft.py` writes the change sentences of the rule-based system, with the added rules for labs,
+procedures and findings, and turns them into the draft list that the engine checker reads.

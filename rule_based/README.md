@@ -61,3 +61,15 @@ changes, rows = compare_two_visits(
 - **GLiNER.** The GLiNER-BioMed large model in `models/gliner-biomed-large`, or set `KGP_GLINER_MODEL`. Set
   `KGP_USE_GLINER=0` to run with rules only.
 - **Learning from corrections** stores its memory in `data/` or in the folder of `KGP_MEMORY_DIR`.
+
+## Rules added for the fine-tuning study
+
+| File | What it does |
+|---|---|
+| `lab_changes.py` | change sentences for laboratory values (new abnormal, worse, better, abnormal at both admissions) |
+| `procedure_changes.py` | change sentences for procedures |
+| `finding_changes.py` | change sentences for imaging and test findings |
+| `semtypes.py` | UMLS semantic types of a concept, read from MRSTY.RRF |
+
+In this study the extractor also keeps the flag `abnormal` of a lab value that is outside its reference range.
+`fine_tuning/engine_draft.py` turns all change sentences of a patient into the engine draft.
