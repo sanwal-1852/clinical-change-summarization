@@ -1,0 +1,9 @@
+torch
+transformers>=4.56
+peft>=0.15
+bitsandbytes
+accelerate
+vllm==0.35.0
+vllm-bnb-plugin
+scipy
+quickumls
