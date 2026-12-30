@@ -19,6 +19,7 @@ and does not invent more. It follows four paths:
 | Folder | What it holds | Status |
 |---|---|---|
 | `prompts/` | every prompt and brief of the experiments, word for word | available |
+| `tested_prompts/` | prompts that were tried during the work but are not part of the final methods | available |
 | `fine_tuning/` | change lists, training targets, training, decoding and scoring of the fourth path | available |
 | `rule_based/` | the rule-based system and the comparison of two visits | available |
 | `augmented_summary/` | the delete, cut and add steps of the augmented summary | available |

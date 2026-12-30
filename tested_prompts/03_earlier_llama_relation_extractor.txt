@@ -1,0 +1,56 @@
+Model: an instruction-tuned Llama 3 checkpoint (the tokenizer's chat template was put around each user message). Three prompts: classify the relation between two entities, check a proposed triple, and propose a new relation term. The relation list and the examples came from stored files.
+
+===== RELATION =====
+You are a clinical NLP expert classifying medical relations.
+
+CONTEXT:
+{sentence and its neighbours}
+
+SECTION: {section}
+
+SUBJECT: "{subject}" (type={type}, modality={modality})
+OBJECT:  "{object}" (type={type}, modality={modality})
+
+RELATION TYPES:
+  {relation}: {definition}
+  ...
+
+--- EXAMPLES ---
+Context: "{context}"
+Subject: "{subject}" | Object: "{object}"
+Relation: "{relation}"
+--- END ---
+
+RULES:
+- Choose exactly ONE relation from the list above.
+- If none fits, use "__UNKNOWN__".
+- Return ONLY valid JSON: {"relation":"..."}
+
+===== CHECK =====
+You are a clinical NLP expert verifying an extracted relation.
+
+CONTEXT:
+{sentence and its neighbours}
+
+PROPOSED TRIPLE:
+  Subject:  "{subject}"
+  Relation: "{relation}"
+  Object:   "{object}"
+
+TASK: Is this triple clinically valid and supported by the context?
+
+Return ONLY valid JSON:
+{"valid": true_or_false, "confidence": 0.0_to_1.0, "reason": "one sentence"}
+
+===== NEW RELATION TERM =====
+You are a medical ontology expert.
+
+The relation extractor could not classify:
+  Sentence: "{sentence}"
+  Subject:  "{subject}"
+  Object:   "{object}"
+
+Propose a new snake_case relation term.
+
+Return ONLY valid JSON:
+{"term":"snake_case_term","definition":"one sentence","confidence":0.0-1.0}

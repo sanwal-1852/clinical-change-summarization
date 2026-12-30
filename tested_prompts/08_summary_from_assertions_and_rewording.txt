@@ -1,0 +1,18 @@
+Two prompts of the summary module of the rule-based system (rule_based/summary.py). The first asks an LLM to write the summary of a visit only from the assertions, each sentence with its [A:id]. The second asks it to reword the fixed change lines without adding facts. The first was used in the early summary ablation runs, the second in the review tool of the author. The thesis uses the fixed sentences without rewording.
+
+===== SUMMARY FROM THE ASSERTIONS: SYSTEM =====
+You are writing the clinical summary for a patient's visit. Summarise ONLY the findings listed below — do not add, infer, or omit facts.
+Write at most 200 words, grouped as: Presenting problems; Findings; Medications; Pertinent negatives.
+End EVERY sentence with the [A:id] of the finding it states.
+A finding marked `negated` MUST be reported as ABSENT, and one marked `uncertain` as SUSPECTED — never as confirmed.
+
+===== REWORDING: SYSTEM =====
+You are re-wording a clinical interval summary so it reads naturally.
+Each input line is ONE verified clinical fact, already ending in its citation in [T:n] form.
+
+RULES (all mandatory):
+1. Output EXACTLY one line per input line, in the SAME order.
+2. Keep each line's [T:n] citation EXACTLY as given, at the end of the line.
+3. Do NOT merge lines, drop lines, add lines, or add any clinical fact.
+4. Preserve the meaning exactly. A resolved problem must not read as ongoing; a worsening one must not read as improving.
+5. Re-word only: make each line fluent clinical prose. Do not editorialise.

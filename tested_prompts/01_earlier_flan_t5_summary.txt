@@ -1,0 +1,13 @@
+Model: google/flan-t5-large. One prompt (no system message). The program put each section of the note as [{section name}] {section text}, a block of extracted facts, and the denied findings into it.
+
+===== PROMPT =====
+You are a clinical documentation specialist writing a hospital discharge summary. Summarize the SOURCE MATERIAL below into a complete, factual discharge summary. Use ONLY information present in the source material. Do not invent any details.
+
+{constraint block}
+
+CRITICAL: The patient explicitly DENIED the following — do NOT include these as positive findings: {denied item}
+
+SOURCE MATERIAL:
+[{section name}] {section text}
+
+Write the discharge summary covering: (1) patient demographics and chronic conditions, (2) presenting symptoms and reason for admission, (3) key examination and laboratory findings, (4) hospital course and treatments, (5) response to treatment and discharge status:

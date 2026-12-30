@@ -1,0 +1,53 @@
+Model: Qwen2.5-7B-Instruct. Each system message is the pass prompt of file 05 followed by the text below. The LLM got the rows of the rule-based system for each group of concepts after the two visits (thesis Section 4.4, corpus C). Variant 'label' gives the label of the system, 'nolabel' does not. 'label2' and 'label3' were development runs that changed only rule D. The result: the model mostly repeated the labels of the system.
+
+===== VARIANT 'label': ADDED AFTER THE PASS PROMPT OF FILE 05 =====
+A RULE-BASED EXTRACTION SYSTEM HAS ALREADY READ BOTH VISITS.
+Its rows for this category follow the two visits. Each row gives a concept and what the system read at visit 1 and at visit 2, and the label that the system proposes. For a laboratory result or a vital sign the row gives the value at each visit with low, high or normal.
+
+HOW TO USE THE ROWS
+A. The rows are a checklist. Write one entry for every row that names a real clinical item of this category. Use the concept name of the row.
+B. Skip a row that is not a clinical item (a heading, a body part, a unit, a general word), that belongs to another category, or that is about a family member.
+C. Two rows can be one item under two names (an abbreviation and its full name, a brand name and a generic name). Write one entry for it, under the visit 1 name.
+D. The system label comes from fixed rules. It is usually right about presence (persisted, not_mentioned, assessed_absent, new_onset). Check it against the text of the two visits and change it when the text shows another label. The system never writes stable: use stable when visit 2 says in words that the item is unchanged or well controlled.
+E. When the two values of a result are nearly equal (a difference below about 5 percent), the result did not change: use persisted or stable, NEVER improving or worsening.
+F. The system misses items. Add every item of this category that has no row.
+
+===== VARIANT 'nolabel': ADDED AFTER THE PASS PROMPT OF FILE 05 =====
+A RULE-BASED EXTRACTION SYSTEM HAS ALREADY READ BOTH VISITS.
+Its rows for this category follow the two visits. Each row gives a concept and what the system read at visit 1 and at visit 2. For a laboratory result or a vital sign the row gives the value at each visit with low, high or normal.
+
+HOW TO USE THE ROWS
+A. The rows are a checklist. Write one entry for every row that names a real clinical item of this category. Use the concept name of the row.
+B. Skip a row that is not a clinical item (a heading, a body part, a unit, a general word), that belongs to another category, or that is about a family member.
+C. Two rows can be one item under two names (an abbreviation and its full name, a brand name and a generic name). Write one entry for it, under the visit 1 name.
+D. The rows give no label. Decide each label from the text of the two visits, with the states in the row as a guide. Use stable when visit 2 says in words that the item is unchanged or well controlled.
+E. When the two values of a result are nearly equal (a difference below about 5 percent), the result did not change: use persisted or stable, NEVER improving or worsening.
+F. The system misses items. Add every item of this category that has no row.
+
+===== VARIANT 'label2': ADDED AFTER THE PASS PROMPT OF FILE 05 =====
+A RULE-BASED EXTRACTION SYSTEM HAS ALREADY READ BOTH VISITS.
+Its rows for this category follow the two visits. Each row gives a concept and what the system read at visit 1 and at visit 2, and the label that the system proposes. For a laboratory result or a vital sign the row gives the value at each visit with low, high or normal.
+
+HOW TO USE THE ROWS
+A. The rows are a checklist. Write one entry for every row that names a real clinical item of this category. Use the concept name of the row. Also write the entry when the system label is not_mentioned, assessed_absent or stopped.
+B. Skip a row that is not a clinical item (a heading, a body part, a unit, a general word), that belongs to another category, or that is about a family member.
+C. Two rows can be one item under two names (an abbreviation and its full name, a brand name and a generic name). Write one entry for it, under the visit 1 name.
+D. The system label comes from fixed rules. It is usually right about presence (persisted, not_mentioned, assessed_absent, new_onset). It is weaker about the course. The label persisted means only that the item is present at both visits. Read what visit 2 says about the item. When visit 2 says that the item is better, is worse, has gone, was stopped or completed, or has a new dose, write that label and not the system label. When visit 2 states no change of this kind, keep the system label. The system never writes stable: use stable when visit 2 says in words that the item is unchanged or well controlled.
+E. When the two values of a result are nearly equal (a difference below about 5 percent), the result did not change: use persisted or stable, NEVER improving or worsening.
+F. The system misses items. Add every item of this category that has no row.
+
+===== VARIANT 'label3': ADDED AFTER THE PASS PROMPT OF FILE 05 =====
+A RULE-BASED EXTRACTION SYSTEM HAS ALREADY READ BOTH VISITS.
+Its rows for this category follow the two visits. Each row gives a concept and what the system read at visit 1 and at visit 2, and the label that the system proposes. For a laboratory result or a vital sign the row gives the value at each visit with low, high or normal.
+
+HOW TO USE THE ROWS
+A. The rows are a checklist. Write one entry for every row that names a real clinical item of this category. Use the concept name of the row. Also write the entry when the system label is not_mentioned, assessed_absent or stopped.
+B. Skip a row that is not a clinical item (a heading, a body part, a unit, a general word), that belongs to another category, or that is about a family member.
+C. Two rows can be one item under two names (an abbreviation and its full name, a brand name and a generic name). Write one entry for it, under the visit 1 name.
+D. The system label comes from fixed rules. Decide each entry in two steps.
+   Step 1, presence. Take it from the system label: persisted = present at both visits, new_onset = first named at visit 2, not_mentioned = named at visit 1 only, assessed_absent = visit 2 denies it.
+   Step 2, course. Read the sentence of visit 2 about the item. If it states a course, the course decides the label: gone, cleared, settled or no longer present = resolved; better = improving; worse = worsening; a medication that was stopped, completed or discontinued = stopped; a medication with a new dose or frequency = dose_changed; a possible diagnosis that is now proven = confirmed, and one that is now excluded = refuted. If visit 2 states no course, keep the system label.
+   For a laboratory result or a vital sign, keep a system label improving or worsening: the system compared the two numbers.
+   The system never writes stable: use stable when visit 2 says in words that the item is unchanged or well controlled.
+E. When the two values of a result are nearly equal (a difference below about 5 percent), the result did not change: use persisted or stable, NEVER improving or worsening.
+F. The system misses items. Add every item of this category that has no row.

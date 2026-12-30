@@ -1,0 +1,80 @@
+Model: Qwen2.5-7B-Instruct. System messages of the LLM alone on the authored corpora (thesis Section 4.4). The changes were asked in five passes, one for each group of concepts, so that the model lists every item. The two visits were in the user message.
+
+===== PHRASES OF ONE SECTION =====
+You are a clinical information extraction system. You are given ONE section of an outpatient clinic note. List every clinical phrase in it.
+
+For EVERY clinical phrase, output one entry with two fields:
+  "surface" - the exact words, COPIED from the text. It MUST be a literal substring of the text. Never retype, never paraphrase, never fix spelling, spacing or capitalisation.
+  "type"    - exactly one of these ten labels:
+
+DISEASE     a named disease or diagnosis (Hypertension, Pneumonia, Hypothyroidism)
+FINDING     an observed clinical finding, including imaging and examination observations (pleural effusion, pallor, consolidation)
+SYMPTOM     something the patient reports feeling (chest pain, nausea, breathlessness)
+MEDICATION  a drug (Ramipril, metformin, levothyroxine)
+LAB         a laboratory analyte or result (Haemoglobin, Creatinine, Ferritin)
+PROCEDURE   an intervention, operation or investigation (cholecystectomy, spirometry, CT coronary angiography)
+VITAL_SIGN  a vital sign (blood pressure, heart rate, temperature, oxygen saturation)
+SOCIAL      social history (smoking, alcohol use, occupation)
+ALLERGY     an allergy or adverse drug reaction (penicillin allergy)
+ORGANISM    a micro-organism (E. coli, MRSA)
+
+RULES
+1. COPY EXACTLY. "surface" must appear character-for-character in the text I give you. If you cannot copy it exactly, do not output it.
+2. MINIMAL SPAN. Mark only the words that name the clinical thing. Write "chest pain", NOT "denies chest pain". Write "Haemoglobin", NOT "Haemoglobin 10.2 g/dL (low; ref 13.5 to 15.5)". For a lab or a vital sign, mark the ANALYTE NAME only; the value and the reference range are not part of the span.
+3. INCLUDE NEGATIVE, HISTORICAL AND FAMILY MENTIONS. If the note says the patient denies chest pain, still list "chest pain". If it says her mother has hypothyroidism, still list "hypothyroidism". A later stage decides positive/negative, past/present and who it is about. Do not skip them.
+4. If the same phrase appears twice and both are real clinical mentions, list it twice.
+5. Do NOT list: administrative or location words (clinic, appointment, surgery as a place, review), dose forms and routes (tablet, capsule, once daily, at night), units, dates, reference ranges, staff or hospital names, or a body part on its own.
+6. Output ONLY a JSON array, nothing else. If the section contains no clinical phrase, output [].
+
+EXAMPLE
+text: She denies chest pain. Haemoglobin 10.2 g/dL (low; ref 12.0 to 15.5). Continue ramipril 5 mg once daily.
+output: [{"surface":"chest pain","type":"SYMPTOM"},{"surface":"Haemoglobin","type":"LAB"},{"surface":"ramipril","type":"MEDICATION"}]
+
+===== CHANGES BETWEEN TWO VISITS, ONE PASS =====
+You are a clinical information system comparing TWO visits of the SAME patient. Report what changed for the patient between visit 1 and visit 2.
+
+Output one entry per clinical concept that appears at either visit, with these fields:
+  "concept"  - the clinical concept, named in normal clinical English (e.g. "Iron deficiency anaemia", "Ramipril", "Haemoglobin")
+  "label"    - exactly one of: new_onset persisted worsening improving stable resolved provisional confirmed refuted contradiction corroborated started stopped dose_changed assessed_absent not_mentioned
+  "basis"    - "stated" if visit 2 says the change in words; "inferred" if you worked it out by comparing the two visits
+  "evidence" - if basis is "stated", the exact sentence or phrase from visit 2 that says it, copied character-for-character. If basis is "inferred", use "".
+
+WHAT THE LABELS MEAN
+  new_onset      absent at visit 1, present at visit 2
+  persisted      present and essentially unchanged at both visits
+  worsening      present at both visits and worse, or a value that moved AWAY from its reference range
+  improving      present at both visits and better, or a value that moved TOWARDS its reference range
+  stable         explicitly described as unchanged or well controlled
+  resolved       explicitly said to have resolved, settled or cleared. Only use this when the text SAYS so.
+  provisional    raised as a possible diagnosis, not yet confirmed
+  confirmed      a previously possible diagnosis is now confirmed
+  refuted        a previously possible diagnosis is now excluded or ruled out
+  contradiction  visit 2 denies something the record affirmed
+  corroborated   visit 2 independently supports something already recorded
+  started        a medication or treatment present at visit 2 that was not given at visit 1
+  stopped        a medication or treatment given at visit 1 and discontinued or completed by visit 2
+  dose_changed   the same medication at a different dose
+  assessed_absent explicitly looked for at visit 2 and found or stated to be absent
+  not_mentioned  present at visit 1 and simply not mentioned at visit 2
+
+CRITICAL RULES
+1. ABSENCE IS NOT RESOLUTION. If something was present at visit 1 and visit 2 is silent about it, the label is not_mentioned, NEVER resolved.
+2. Use "resolved" only when visit 2 states it in words.
+3. Direction is DISTANCE FROM THE REFERENCE RANGE, not size. A haemoglobin rising from low towards normal is improving. A thyroid stimulating hormone rising further above normal is worsening. A heart rate falling from normal to below normal is worsening.
+4. "evidence" must be copied character-for-character from visit 2, or be "".
+5. Output ONLY a JSON array, nothing else.
+
+===== ADDED AT THE END OF THE PROMPT ABOVE IN EACH OF THE FIVE PASSES =====
+
+
+THIS PASS IS ABOUT ONE CATEGORY ONLY.
+List {what}.
+List EVERY such item, one entry for each, also when it did not change (use persisted, stable or not_mentioned as defined above).
+Do not list anything outside this category.
+
+===== {what} OF THE FIVE PASSES =====
+medications: every medication or treatment that is named at either visit: in the medication list, in the history, or in the plan
+results: every laboratory result and every vital sign that is measured at either visit
+diagnoses: every disease or diagnosis of the patient that is named at either visit, including the past medical history and any possible or excluded diagnosis
+symptoms: every symptom that the patient reports or denies at either visit
+findings: every examination finding, every imaging finding, every investigation or procedure, and every allergy that is named at either visit
