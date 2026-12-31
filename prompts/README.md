@@ -5,16 +5,20 @@ shortened. A word in braces, for example `{visit1}`, is replaced by the program 
 
 | File | Used for | Thesis |
 |---|---|---|
-| `summary_writer/writer_one_visit.txt` | the writer (LLM alone), summary of one visit | Appendix 5, T1 |
-| `summary_writer/writer_two_visits.txt` | the writer (LLM alone), summary of two visits | Appendix 5, T2 |
-| `summary_writer/structured_request_one_visit.txt` | added to T1 for the structured prompt | Appendix 5, T3 |
-| `summary_writer/structured_request_two_visits.txt` | added to T2 for the structured prompt | Appendix 5, T4 |
-| `prompt_optimization/starting_prompt.txt` | starting prompt of the optimization loops | Section 3.7 |
-| `fine_tuning/list_only.txt` | list-only prompt: prompt draft and direct extractor | Appendix 5, A1 |
-| `fine_tuning/list_and_summary.txt` | list and summary in one answer | Appendix 5, A2 |
-| `fine_tuning/checker.txt` | the checker (notes and a draft list) | Appendix 5, A3 |
-| `fine_tuning/summary_writer.txt` | summary writer of the fine-tuning path | Appendix 5, A4 |
-| `fine_tuning/list_only_medications.txt` | medication extractor (A1 with two lines changed) | Section 4.6.4 |
+| `summary_writer/P1_writer_one_visit.txt` | P1, writer prompt for one visit (the LLM alone) | Table 3.1, Appendix 5 |
+| `summary_writer/P2_writer_two_visits.txt` | P2, writer prompt for two visits (the LLM alone) | Table 3.1, Appendix 5 |
+| `summary_writer/P3_discharge_list_one_visit.txt` | P3, discharge-list prompt for one visit (added to P1) | Table 3.1, Appendix 5 |
+| `summary_writer/P4_discharge_list_two_visits.txt` | P4, discharge-list prompt for two visits (added to P2) | Table 3.1, Appendix 5 |
+| `summary_writer/P5_directed_prompt.txt` | P5, directed prompt (task, steps, kinds of change, rules, output form) | Section 3.6, Appendix 5 |
+| `summary_writer/two_stage_prompt.txt` | two-stage prompt: copy the two discharge lists, then write the list lines | Section 4.4 |
+| `prompt_optimization/P6_starting_prompt.txt` | P6, starting prompt of the prompt optimization methods | Section 3.7, Appendix 5 |
+| `fine_tuning/P7_change_list.txt` | P7, change-list prompt: prompt draft and direct extractor | Section 3.9, Appendix 5 |
+| `fine_tuning/P8_change_list_and_summary.txt` | P8, change list and summary in one answer | Section 3.9, Appendix 5 |
+| `fine_tuning/P9_checker.txt` | P9, the checker (notes and a draft list) | Section 3.9, Appendix 5 |
+| `fine_tuning/P10_summary_writer.txt` | P10, summary writer of the fine-tuning path | Section 3.9, Appendix 5 |
+| `fine_tuning/P11_medication_extractor.txt` | P11, medication extractor (P7 with the task sentence and step 1 changed) | Section 3.9, Appendix 5 |
+| `fine_tuning/prompt_choice/short_change_list_prompt.txt` | the short change-list prompt, compared with the detailed one before the main tests | Section 4.6.1 |
+| `fine_tuning/prompt_choice/detailed_change_list_prompt.txt` | the detailed change-list prompt (P7 was derived from it) | Section 4.6.1 |
 | `references/checklist_augmented_summary_test.md` | checklists of the test of the augmented summary | Section 3.8 |
 | `references/checklist_reference_a.md` | reference A of the fine-tuning path | Section 3.9.2 |
 | `references/checklist_reference_b.md` | reference B, written by a model of another family | Section 3.9.2 |

@@ -44,7 +44,7 @@ def change_lines(entries):
 
 def writer_input(record, entries):
     """The input of the summary writer: both notes and the checked change list."""
-    system, template = read_prompt("summary_writer")
+    system, template = read_prompt("P10_summary_writer")
     user = (template.replace("{visit1}", record["v1_text"]).replace("{visit2}", record["v2_text"])
             .replace("{change_list}", change_lines(entries)))
     return {"pid": record["pid"], "system": system, "user": user}

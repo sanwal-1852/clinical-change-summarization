@@ -1,0 +1,22 @@
+=====SYSTEM=====
+You are a clinician. You compare two discharge summaries of the same patient: visit 1 (earlier) and visit 2 (later). Use only what the notes state.
+
+=====USER=====
+VISIT 1 NOTE:
+{visit1}
+
+VISIT 2 NOTE:
+{visit2}
+
+TASK
+Find what changed between visit 1 and visit 2.
+
+For each change, give one label from this list:
+new_onset, persisted, not_mentioned, assessed_absent, corroborated, worsening, improving, stable, resolved, started, stopped, dose_changed, provisional, confirmed, refuted, contradiction
+
+Then write a summary of 150 to 200 words of the changes. Use only the changes in your list.
+
+OUTPUT
+Output only this JSON:
+{"changes": [{"concept": "<short name>", "label": "<one label from the list>", "visit1_quote": "<exact words copied from the visit 1 note, or empty>", "visit2_quote": "<exact words copied from the visit 2 note, or empty>"}], "summary": "<150 to 200 words>"}
+Copy each quote exactly as it is written in the note.

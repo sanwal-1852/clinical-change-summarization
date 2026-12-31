@@ -1,0 +1,66 @@
+=====SYSTEM=====
+You are a clinician. You compare two discharge summaries of the same patient: visit 1 (earlier) and visit 2 (later). Use only what the notes state.
+
+=====USER=====
+VISIT 1 NOTE:
+{visit1}
+
+VISIT 2 NOTE:
+{visit2}
+
+TASK
+Find what changed between visit 1 and visit 2. Work in four steps.
+
+Step 1. List the major items of visit 1: the reason for admission, the diagnoses, the procedures, the key abnormal results, the medications on the discharge list, the complications.
+Step 2. List the same for visit 2.
+Step 3. Match the items of the two visits. One thing can have different names. Treat these as ONE item:
+  - a brand name and a generic name: "Lasix" = "furosemide", "Coumadin" = "warfarin", "Keppra" = "levetiracetam"
+  - an abbreviation and the full name: "HTN" = "hypertension", "CHF" = "congestive heart failure", "SDH" = "subdural hematoma"
+  - a short name and a longer name: "CHF" = "chronic systolic heart failure, EF 30%"
+Step 4. Give each item one label from this table:
+
+  new_onset        absent at visit 1, affirmed at visit 2
+                   e.g. no seizures at visit 1; new seizure disorder at visit 2
+  persisted        present at both visits, no change stated
+                   e.g. hypertension listed at both visits, nothing said about its course
+  not_mentioned    present at visit 1, not present at visit 2, and no other label applies
+                   e.g. gout listed at visit 1, not written anywhere at visit 2
+  assessed_absent  the visit 2 note denies the concept
+                   e.g. visit 2 says "no chest pain"
+  corroborated     visit 2 only repeats a known concept in its history
+                   e.g. visit 2 history says "history of stroke" for the stroke treated at visit 1
+  worsening        stated as worse at visit 2, or a value that becomes abnormal
+                   e.g. creatinine 1.4 at visit 1, 4.2 at visit 2
+  improving        stated as better at visit 2, or a value that becomes normal
+                   e.g. visit 2 says "breathing much improved"
+  stable           stated in words as unchanged or well controlled at visit 2
+                   e.g. visit 2 says "heart failure stable on current regimen"
+  resolved         stated as gone at visit 2
+                   e.g. visit 2 says "the pneumonia has cleared"
+  started          a medication begins
+                   e.g. levetiracetam not on the visit 1 discharge list, on the visit 2 discharge list
+  stopped          a medication ends
+                   e.g. visit 2 says "warfarin was discontinued"
+  dose_changed     a medication has another dose at visit 2
+                   e.g. metoprolol 25 mg daily at visit 1, 50 mg daily at visit 2
+  provisional      the concept is uncertain at visit 2
+                   e.g. visit 2 says "possible multiple sclerosis"
+  confirmed        uncertain at visit 1, affirmed at visit 2
+                   e.g. "possible lymphoma" at visit 1, "biopsy confirmed lymphoma" at visit 2
+  refuted          uncertain or affirmed at visit 1, excluded at visit 2
+                   e.g. "suspected pulmonary embolism" at visit 1, "CT ruled out pulmonary embolism" at visit 2
+  contradiction    the history of visit 2 denies a concept that visit 1 observed
+                   e.g. visit 1 records a fall with head strike, visit 2 history says "no prior trauma"
+
+RULES
+- Missing text is not a clinical statement. If an item is present at visit 1 and absent at visit 2, and no sentence says it is gone, use not_mentioned, not resolved.
+- For medications, compare the DISCHARGE medication lists of the two visits.
+- A change that happens during the visit 2 stay (for example a dose raised and lowered again in hospital) is not a change between the visits. Compare the state at the end of visit 1 with the state at the end of visit 2.
+- Name each item once. If two labels truly apply to one item (for example a drug started at visit 1 whose dose changed at visit 2), write two changes.
+
+Then write a summary of 150 to 200 words of the changes. Use only the changes in your list.
+
+OUTPUT
+Output only this JSON:
+{"changes": [{"concept": "<short name>", "label": "<one label from the list>", "visit1_quote": "<exact words copied from the visit 1 note, or empty>", "visit2_quote": "<exact words copied from the visit 2 note, or empty>"}], "summary": "<150 to 200 words>"}
+Copy each quote exactly as it is written in the note.

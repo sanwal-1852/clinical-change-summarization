@@ -42,7 +42,7 @@ def fill(template, visit1, visit2, draft=None):
     return message
 
 
-def notes_input(record, prompt_name="list_only"):
+def notes_input(record, prompt_name="P7_change_list"):
     """Input of a system that reads the notes only (list-only prompt, direct or medication extractor)."""
     system, template = read_prompt(prompt_name)
     return {"pid": record["pid"], "system": system, "user": fill(template, record["v1_text"], record["v2_text"])}
@@ -50,7 +50,7 @@ def notes_input(record, prompt_name="list_only"):
 
 def checker_input(record):
     """Input of the checker: the notes and the draft, the draft in the reading order of the notes."""
-    system, template = read_prompt("checker")
+    system, template = read_prompt("P9_checker")
     draft = reading_order(record["draft"], record["v1_text"], record["v2_text"])
     return {"pid": record["pid"], "system": system,
             "user": fill(template, record["v1_text"], record["v2_text"], draft)}

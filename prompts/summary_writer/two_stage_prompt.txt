@@ -1,0 +1,32 @@
+# Two-stage prompt (comparison in Section 4.4, exploratory)
+
+The same writer as the discharge-list prompt, in two calls. Stage 1 runs once for each note; stage 2 writes the list lines from the two copied lists. Text as in `kernel_template_q25_bl.py` / `kernel_template_q35_bl.py`; `{note}`, `{stage 1 output ...}` are filled in by the program.
+
+## Stage 1 (one call for each note)
+
+=====SYSTEM=====
+You copy lists from a clinical note. You copy exactly and you add nothing.
+
+=====USER=====
+{note}
+
+Copy two lists from this note, exactly as the note writes them, one entry on each line. First write the line 'DISCHARGE DIAGNOSES:' and under it every entry of the discharge diagnosis list. Then write the line 'DISCHARGE MEDICATIONS:' and under it every entry of the discharge medication list, with its dose and frequency. Write 'none' under a heading when the note has no such list.
+
+## Stage 2 (one call for the two visits)
+
+=====SYSTEM=====
+You compare two lists and you add nothing.
+
+=====USER=====
+Lists of the FIRST ADMISSION:
+{stage 1 output of visit 1}
+
+Lists of the SECOND ADMISSION:
+{stage 1 output of visit 2}
+
+Write five lines, each a list separated by semicolons. Use only what the two lists state, and write 'none' for an empty list. These lines do not count toward the word limit.
+'New at the second admission:' every discharge diagnosis of the second admission that the first admission does not have.
+'Present at both admissions:' every discharge diagnosis that both admissions have.
+'On the discharge medication list of the second admission and not of the first:' every such drug.
+'On the discharge medication list of the first admission and not of the second:' every such drug.
+'Dose changed:' every drug on both discharge medication lists whose strength, number of units or frequency differs, with both doses as the notes write them.

@@ -26,9 +26,9 @@ def example_row(system, record, target):
     if system == "single_pass_checker":
         row = checker_input(record)
     elif system == "direct_extractor":
-        row = notes_input(record, "list_only")
+        row = notes_input(record, "P7_change_list")
     else:
-        row = notes_input(record, "list_only_medications")
+        row = notes_input(record, "P11_medication_extractor")
     row["answer"] = to_json(reading_order(target, record["v1_text"], record["v2_text"]))
     return row
 
