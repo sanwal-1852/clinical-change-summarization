@@ -22,5 +22,5 @@ EVIDENCE = {"n_weak_claims": 10, "n_missed_facts": 15, "passage_words": 40, "tar
 CORE_SECTIONS = ["chief_complaint", "hpi", "procedures", "hospital_course", "discharge_diagnosis",
                  "discharge_medications"]
 CORE_SECTIONS_WITHOUT_COURSE = [section for section in CORE_SECTIONS if section != "hospital_course"]
-SEED_PROMPT = ("You are a clinical assistant. Summarize the patient note provided by the user. "
+SEED_PROMPT = ("You are a clinical assistant. Summarise the patient note provided by the user. "
                "Keep the summary concise.")

@@ -15,6 +15,7 @@ paragraph that names the model and says how the prompt was used.
 | `06_llm_with_rule_based_rows.txt` | the LLM gets the rows of the rule-based system as a checklist (four variants) | Qwen2.5-7B-Instruct | Section 4.4, corpus C | the model mostly repeated the labels of the system |
 | `07_choice_between_two_readers.txt` | where the LLM and the system disagree, the LLM chooses one label | Qwen2.5-7B-Instruct | development of Section 4.4, corpus D | 0.722 against 0.717 for the join by fixed rules, below the registered bar of 0.01 |
 | `08_summary_from_assertions_and_rewording.txt` | a summary written only from the assertions, and a rewording of the fixed change lines | an LLM of the early runs | not reported | the thesis uses the fixed sentences without rewording |
+| `09_medication_extractor.txt` | the change-list prompt P7 with the task sentence and step 1 changed, for a model fine-tuned on the medication changes alone | Qwen3.5-9B, fine-tuned | not reported | an exploratory test after the main results, not kept in the thesis |
 
 The prompt optimization path also tried few-shot prompts (the starting prompt with one to three examples, Appendix 4).
 They are not given here, because each example is a MIMIC-III note with its summary.

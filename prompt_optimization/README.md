@@ -1,6 +1,6 @@
 # Prompt optimization
 
-This folder holds the prompt optimization study of the thesis (Sections 3.7 and 4.3): a loop in which the model
+This folder holds the prompt optimization study of the thesis (Sections 3.7 and 4.5): a loop in which the model
 revises its own summarization prompt from evidence, compared with ProTeGi and GEPA under the same budget of prompt
 evaluations.
 

@@ -6,11 +6,15 @@ from change_list import MAX_ENTRIES, note_to_text, reading_order, remove_repeats
 from reference import read_note
 
 PROMPTS = Path(__file__).resolve().parent.parent / "prompts" / "fine_tuning"
+TESTED_PROMPTS = Path(__file__).resolve().parent.parent / "tested_prompts"
 
 
 def read_prompt(name):
-    """The system message and the user template of prompts/fine_tuning/<name>.txt."""
-    text = (PROMPTS / f"{name}.txt").read_text()
+    """The system message and the user template of prompts/fine_tuning/<name>.txt (or tested_prompts/<name>.txt)."""
+    path = PROMPTS / f"{name}.txt"
+    if not path.exists():
+        path = TESTED_PROMPTS / f"{name}.txt"
+    text = path.read_text()
     system = text.split("=====SYSTEM=====", 1)[1].split("=====USER=====", 1)[0].strip()
     user = text.split("=====USER=====", 1)[1].strip("\n")
     return system, user

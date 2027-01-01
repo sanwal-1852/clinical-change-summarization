@@ -1,0 +1,11 @@
+Summarise hospital discharge notes concisely, focusing on the patient's current condition, symptoms, vital signs, and changes since admission. Include relevant past medical history, conditions, surgeries, or allergies impacting the current stay. Detail primary diagnoses, procedures, interventions, complications, and adverse events. List medications prescribed, dosage, and frequency. Include any overlooked facts like temperature, blood pressure, or lab results.
+
+Begin with the patient's current condition, past medical history, primary diagnoses, procedures, interventions, medications, and any special instructions or follow-up appointments. Avoid repeating note passages verbatim and keep the summary concise. Mention any additional follow-up appointments or special instructions if they are explicitly stated in the note.
+
+Avoid assumptions about the patient's condition or prognosis. Focus on facts presented in the note and provide a clear, concise summary of the patient's hospital stay. If the note does not specify additional follow-up appointments or special instructions, do not assume they exist.
+
+Include any empirical treatments, such as antibiotics, and any ongoing or resolved complications. Mention any significant lab results, such as MELD scores or white blood cell counts. Include any lines, tubes, or diagnostic tests performed, as well as their results.
+
+Avoid stating the patient's age, gender, or personal details unless they are relevant to the current stay. If a patient's history includes multiple conditions, prioritize those that are most relevant to the current stay.
+
+Keep the summary within the 350-word limit.

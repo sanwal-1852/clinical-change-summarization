@@ -12,11 +12,12 @@ shortened. A word in braces, for example `{visit1}`, is replaced by the program 
 | `summary_writer/P5_directed_prompt.txt` | P5, directed prompt (task, steps, kinds of change, rules, output form) | Section 3.6, Appendix 5 |
 | `summary_writer/two_stage_prompt.txt` | two-stage prompt: copy the two discharge lists, then write the list lines | Section 4.4 |
 | `prompt_optimization/P6_starting_prompt.txt` | P6, starting prompt of the prompt optimization methods | Section 3.7, Appendix 5 |
+| `prompt_optimization/first_and_final/` | the starting prompt and the final prompt of each optimization method, writer and setting | Sections 3.7 and 4.5 |
+| `prompt_optimization/intermediate/` | all other prompts that the optimization methods wrote | Sections 3.7 and 4.5 |
 | `fine_tuning/P7_change_list.txt` | P7, change-list prompt: prompt draft and direct extractor | Section 3.9, Appendix 5 |
 | `fine_tuning/P8_change_list_and_summary.txt` | P8, change list and summary in one answer | Section 3.9, Appendix 5 |
 | `fine_tuning/P9_checker.txt` | P9, the checker (notes and a draft list) | Section 3.9, Appendix 5 |
 | `fine_tuning/P10_summary_writer.txt` | P10, summary writer of the fine-tuning path | Section 3.9, Appendix 5 |
-| `fine_tuning/P11_medication_extractor.txt` | P11, medication extractor (P7 with the task sentence and step 1 changed) | Section 3.9, Appendix 5 |
 | `fine_tuning/prompt_choice/short_change_list_prompt.txt` | the short change-list prompt, compared with the detailed one before the main tests | Section 4.6.1 |
 | `fine_tuning/prompt_choice/detailed_change_list_prompt.txt` | the detailed change-list prompt (P7 was derived from it) | Section 4.6.1 |
 | `references/checklist_augmented_summary_test.md` | checklists of the test of the augmented summary | Section 3.8 |

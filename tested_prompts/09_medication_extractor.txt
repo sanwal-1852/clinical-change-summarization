@@ -1,3 +1,5 @@
+Medication extractor of the fine-tuning path: prompt P7 with the task sentence and step 1 changed, so that the model lists only the medication changes. Qwen3.5-9B was fine-tuned with it on the medication changes of reference A, in the same way as the direct extractor. It was an exploratory test after the main results and is not part of the final thesis. The code reads it through fine_tuning/one_pass.py.
+
 =====SYSTEM=====
 You are a clinician. You compare two discharge summaries of the same patient: visit 1 (earlier) and visit 2 (later). Use only what the notes state.
 
